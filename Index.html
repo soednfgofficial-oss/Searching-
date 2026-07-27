@@ -53,16 +53,34 @@
       width: 100%; padding: 12px; background: var(--primary-color); color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer;
     }
 
-    #disclaimer-modal {
+    /* 免責聲明與表單選擇彈窗共通樣式 */
+    #disclaimer-modal, #report-select-modal {
       position: fixed; top:0; left:0; width:100%; height:100%;
       background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 998;
     }
-    .disclaimer-box {
+    .modal-box {
       background: white; padding: 25px; border-radius: 20px; width: 88%; max-width: 420px; max-height: 80vh; overflow-y: auto;
     }
-    .disclaimer-box h3 { color: var(--primary-color); margin-bottom: 12px; text-align: center; }
-    .disclaimer-box p { font-size: 12px; color: #555; line-height: 1.6; margin-bottom: 10px; }
-    .disclaimer-btn { width: 100%; padding: 12px; background: var(--primary-color); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .modal-box h3 { color: var(--primary-color); margin-bottom: 12px; text-align: center; }
+    .modal-box p { font-size: 12px; color: #555; line-height: 1.6; margin-bottom: 10px; }
+    .modal-btn { width: 100%; padding: 12px; background: var(--primary-color); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+    /* 表單選擇按鈕樣式 */
+    .report-choice-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 12px;
+      text-decoration: none;
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .report-choice-btn:active { transform: scale(0.98); }
+    .btn-full { background: #fff0f3; color: var(--primary-color); border: 1.5px solid var(--primary-color); }
+    .btn-fast { background: var(--primary-color); color: white; }
 
     .header { padding: 20px; text-align: center; background: white; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
     .header h1 { font-size: 22px; color: var(--primary-color); }
@@ -193,7 +211,7 @@
 </head>
 <body>
 
-  <!-- 🔒 驗證視窗 -->
+  <!-- 🔒 驗證視窗 (密碼提示已刪除，密碼改為 5921) -->
   <div id="login-overlay">
     <div class="login-box">
       <h3>內部服務系統驗證</h3>
@@ -205,19 +223,37 @@
         歡迎姐妹們多點擊下方<b>「通報舉報」</b>填寫表單提供客情，一起充實資料庫防雷！也可以<b>抖內催更</b>加快更新進度喔！💪
       </div>
 
-      <input type="password" id="passcode-input" placeholder="請輸入通行密碼 (預設: 8888)">
+      <input type="password" id="passcode-input" placeholder="請輸入通行密碼">
       <button onclick="checkPasscode()">進入系統</button>
     </div>
   </div>
 
   <div id="disclaimer-modal" style="display:none;">
-    <div class="disclaimer-box">
+    <div class="modal-box">
       <h3>平台免責與使用聲明</h3>
       <p>1. 本平台資訊均由合作會員與姐妹自發性提供與通報，僅作為內部服務經驗傳達與服務避雷提醒之參考。</p>
       <p>2. 所有內容均已進行去識別化處理（包含隱匿全名、個人隱私特徵），不針對任何特定個人進行公然指認或人身攻擊。</p>
       <p>3. 本平台不保證通報內容之絕對完整性與實時正確性，使用者應以自身現場專業判斷為主要依據。</p>
       <p>4. 嚴禁將本平台資料外洩、轉載或作為非服務評估以外之用途。</p>
-      <button class="disclaimer-btn" onclick="acceptDisclaimer()">我已了解並同意條款</button>
+      <button class="modal-btn" onclick="acceptDisclaimer()">我已了解並同意條款</button>
+    </div>
+  </div>
+
+  <!-- ➕ 通報舉報雙表單選擇 Modal -->
+  <div id="report-select-modal" style="display:none;">
+    <div class="modal-box" style="text-align: center;">
+      <h3 style="margin-bottom: 6px;">請選擇通報表單類型</h3>
+      <p style="margin-bottom: 15px; color:#777;">選擇適合您當前狀況的表單進行填寫：</p>
+
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSehpYB7qk3y8IQjcAnGRvX9kAa9HIIKtzJ425e57szQpt90-A/viewform?usp=preview" target="_blank" rel="noopener noreferrer" class="report-choice-btn btn-full" onclick="closeReportModal()">
+        📝 完整詳細通報表單
+      </a>
+
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdAs59M9PFc1FTCQLzDZNJOlg0W5y-6Bw1hpt5xpL-f_Kv0LA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="report-choice-btn btn-fast" onclick="closeReportModal()">
+        ⚡ 懶人快速通報表單
+      </a>
+
+      <button style="background:none; border:none; color:#aaa; font-size:13px; margin-top:12px; cursor:pointer;" onclick="closeReportModal()">取消</button>
     </div>
   </div>
 
@@ -297,17 +333,17 @@
       <span>深夜美業/廣告</span>
     </div>
     
-    <!-- 🔗 點擊直接跳轉至行情快訊網站 -->
+    <!-- 🔗 點擊跳轉行情快訊 -->
     <a class="nav-item" href="https://6a67699cce5e17f43a79b9d1--newsrepor.netlify.app/" target="_blank" rel="noopener noreferrer">
       <span class="icon">📰</span>
       <span>行情快訊</span>
     </a>
 
-    <!-- 🔗 點擊直接開啟 Google 表單 -->
-    <a class="nav-item" href="https://docs.google.com/forms/d/e/1FAIpQLSehpYB7qk3y8IQjcAnGRvX9kAa9HIIKtzJ425e57szQpt90-A/viewform?usp=preview" target="_blank" rel="noopener noreferrer">
+    <!-- ➕ 點擊開啓雙表單選擇 Modal -->
+    <div class="nav-item" onclick="openReportModal()">
       <span class="icon">➕</span>
       <span>通報舉報</span>
-    </a>
+    </div>
   </div>
 
   <script>
@@ -361,9 +397,10 @@
       return dStr;
     }
 
+    // 🔑 密碼驗證邏輯已修改為 5921
     function checkPasscode() {
       const input = document.getElementById('passcode-input').value;
-      if (input === '8888') {
+      if (input === '5921') {
         document.getElementById('login-overlay').style.display = 'none';
         document.getElementById('disclaimer-modal').style.display = 'flex';
       } else {
@@ -373,6 +410,14 @@
 
     function acceptDisclaimer() {
       document.getElementById('disclaimer-modal').style.display = 'none';
+    }
+
+    // ➕ 開啟與關閉表單選擇 Modal
+    function openReportModal() {
+      document.getElementById('report-select-modal').style.display = 'flex';
+    }
+    function closeReportModal() {
+      document.getElementById('report-select-modal').style.display = 'none';
     }
 
     async function fetchSheetData() {
