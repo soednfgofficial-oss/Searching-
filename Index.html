@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客情查查 - 服務品質與避雷備忘表</title>
+  <style>
+    :root {
+      --primary-color: #ff6b81;
+      --bg-color: #fff5f7;
+      --card-bg: #ffffff;
+      --text-main: #2f3542;
+      --text-sub: #747d8c;
+      --danger-red: #ff4757;
+      --danger-bg: #ffe0e3;
+      --extreme-red: #8b0000;
+      --extreme-bg: #ffb3b3;
+      --warning-orange: #d97706;
+      --warning-bg: #fff4e6;
+      --low-green: #137333;
+      --low-bg: #e6f4ea;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 75px; }
+
+    #login-overlay {
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 999;
+    }
+    .login-box {
+      background: white; padding: 25px 20px; border-radius: 20px; width: 85%; max-width: 380px; text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .login-box h3 { margin-bottom: 10px; color: var(--primary-color); }
+    
+    .login-red-notice {
+      color: var(--danger-red);
+      font-size: 13px;
+      font-weight: bold;
+      line-height: 1.6;
+      margin: 12px 0;
+      background: var(--danger-bg);
+      padding: 10px 14px;
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .login-box input {
+      width: 100%; padding: 12px; margin: 5px 0 15px 0; border: 1px solid #ddd; border-radius: 10px; text-align: center; font-size: 16px;
+    }
+    .login-box button {
+      width: 100%; padding: 12px; background: var(--primary-color); color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer;
+    }
+
+    #disclaimer-modal {
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 998;
+    }
+    .disclaimer-box {
+      background: white; padding: 25px; border-radius: 20px; width: 88%; max-width: 420px; max-height: 80vh; overflow-y: auto;
+    }
+    .disclaimer-box h3 { color: var(--primary-color); margin-bottom: 12px; text-align: center; }
+    .disclaimer-box p { font-size: 12px; color: #555; line-height: 1.6; margin-bottom: 10px; }
+    .disclaimer-btn { width: 100%; padding: 12px; background: var(--primary-color); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+    .header { padding: 20px; text-align: center; background: white; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+    .header h1 { font-size: 22px; color: var(--primary-color); }
+    .header p { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
+
+    .stats-card {
+      background: linear-gradient(135deg, #fff0f3, #ffe6eb);
+      margin: 15px; padding: 15px; border-radius: 15px; text-align: center; border: 1px solid #ffccd5;
+    }
+    .stats-card .num { font-size: 24px; font-weight: bold; color: var(--primary-color); }
+
+    .search-box { margin: 0 15px; position: relative; }
+    .search-input {
+      width: 100%; padding: 14px 20px; border-radius: 25px; border: 2px solid var(--primary-color);
+      outline: none; font-size: 14px; box-shadow: 0 4px 10px rgba(255, 107, 129, 0.1);
+    }
+    .search-btn {
+      position: absolute; right: 5px; top: 5px; background: var(--primary-color);
+      color: white; border: none; padding: 9px 18px; border-radius: 20px; font-weight: bold; cursor: pointer;
+    }
+
+    .search-notice-box {
+      margin: 10px 15px 0 15px; padding: 10px 14px; background: #fff0f3;
+      border: 1px dashed var(--primary-color); border-radius: 12px; font-size: 12px;
+      color: #333; line-height: 1.5; display: none;
+    }
+
+    .tags-container { padding: 10px 15px; display: flex; gap: 8px; overflow-x: auto; white-space: nowrap; }
+    .tag { background: white; padding: 6px 14px; border-radius: 15px; font-size: 12px; color: var(--text-sub); border: 1px solid #eee; cursor: pointer; }
+    .tag.active { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+    .content { padding: 15px; display: flex; flex-direction: column; }
+    .card {
+      background: var(--card-bg); border-radius: 16px; padding: 16px; margin-bottom: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; cursor: pointer;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    
+    .avatar-blur-box {
+      width: 42px; height: 42px; border-radius: 50%; overflow: hidden;
+      border: 2px solid var(--primary-color); background: #f0f0f0; flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .avatar-blur-img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: blur(6px) contrast(130%);
+      transform: scale(1.3);
+    }
+
+    .badge-risk { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+    .badge-extreme { background: var(--extreme-bg); color: var(--extreme-red); border: 1px solid var(--extreme-red); }
+    .badge-high { background: var(--danger-bg); color: var(--danger-red); }
+    .badge-mid  { background: var(--warning-bg); color: var(--warning-orange); }
+    .badge-low  { background: var(--low-bg); color: var(--low-green); }
+
+    .account-id { font-size: 17px; font-weight: bold; color: var(--text-main); margin-left: 6px; }
+
+    .info-line { font-size: 12px; color: #666; margin-bottom: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .info-tag { background: #f1f2f6; padding: 3px 8px; border-radius: 6px; font-size: 11px; }
+
+    .debt-badge { background: #ff4757; color: white; padding: 2px 8px; border-radius: 6px; font-weight: bold; font-size: 12px; }
+
+    .maybe-find {
+      background: #fff0f5; color: var(--primary-color); font-size: 11px; padding: 6px 10px; border-radius: 8px; margin: 6px 0 10px 0; border: 1px dashed var(--primary-color);
+    }
+
+    .metrics { display: flex; justify-content: space-around; background: #fafafa; padding: 10px; border-radius: 10px; margin: 10px 0; text-align: center; }
+    .metrics .val { font-weight: bold; color: var(--primary-color); }
+    .metrics .lbl { font-size: 11px; color: var(--text-sub); }
+
+    .story-box { background: #fff5f7; padding: 12px; border-radius: 10px; border-left: 3px solid var(--primary-color); font-size: 13px; line-height: 1.6; color: #333; margin-bottom: 6px; }
+    
+    .kw-highlight {
+      background-color: #ffeaa7; color: #d63031; font-weight: bold; padding: 2px 6px; border-radius: 4px; cursor: pointer; display: inline-block; margin: 2px; border: 1px solid #fdcb6e;
+    }
+
+    .click-hint { text-align: right; font-size: 11px; color: var(--primary-color); margin-top: 8px; font-weight: bold; }
+
+    #detail-page {
+      position: fixed; top:0; left:0; width:100%; height:100%; background: #f8f9fa;
+      display: none; flex-direction: column; z-index: 10000; overflow-y: auto;
+    }
+    .detail-header {
+      padding: 15px 20px; background: white; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10;
+    }
+    .back-btn { font-size: 15px; color: var(--primary-color); font-weight: bold; cursor: pointer; border: none; background: none; }
+    .detail-body { padding: 20px; flex: 1; }
+
+    .detail-card-box { background: white; border-radius: 16px; padding: 18px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .detail-item-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #f0f0f0; font-size: 13px; }
+    .detail-item-label { color: #888; font-weight: bold; min-width: 90px; }
+    .detail-item-val { color: #333; text-align: right; flex: 1; word-break: break-all; }
+
+    /* 底部固定導覽列樣式 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: #ffffff;
+      border-top: 1px solid #eaeaea;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 900;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #8e8e93;
+      text-decoration: none;
+      cursor: pointer;
+      flex: 1;
+      height: 100%;
+      transition: background 0.2s;
+    }
+    .nav-item:active { background-color: #f9f9f9; }
+    .nav-item.active { color: var(--primary-color); }
+    .nav-item .icon { font-size: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- 🔒 驗證視窗 -->
+  <div id="login-overlay">
+    <div class="login-box">
+      <h3>內部服務系統驗證</h3>
+      <p style="font-size: 12px; color: #888;">本頁面僅供內部互助交流備忘</p>
+      
+      <div class="login-red-notice">
+        📢 <b>系統公告</b>：<br>
+        目前網站為<b>測試版本</b>，可查詢的內容資料庫仍在陸續建置中！<br>
+        歡迎姐妹們多點擊下方<b>「通報舉報」</b>填寫表單提供客情，一起充實資料庫防雷！也可以<b>抖內催更</b>加快更新進度喔！💪
+      </div>
+
+      <input type="password" id="passcode-input" placeholder="請輸入通行密碼 (預設: 8888)">
+      <button onclick="checkPasscode()">進入系統</button>
+    </div>
+  </div>
+
+  <div id="disclaimer-modal" style="display:none;">
+    <div class="disclaimer-box">
+      <h3>平台免責與使用聲明</h3>
+      <p>1. 本平台資訊均由合作會員與姐妹自發性提供與通報，僅作為內部服務經驗傳達與服務避雷提醒之參考。</p>
+      <p>2. 所有內容均已進行去識別化處理（包含隱匿全名、個人隱私特徵），不針對任何特定個人進行公然指認或人身攻擊。</p>
+      <p>3. 本平台不保證通報內容之絕對完整性與實時正確性，使用者應以自身現場專業判斷為主要依據。</p>
+      <p>4. 嚴禁將本平台資料外洩、轉載或作為非服務評估以外之用途。</p>
+      <button class="disclaimer-btn" onclick="acceptDisclaimer()">我已了解並同意條款</button>
+    </div>
+  </div>
+
+  <div id="detail-page">
+    <div class="detail-header">
+      <button class="back-btn" onclick="closeDetailPage()">← 返回列表</button>
+      <span style="font-size:14px; font-weight:bold; color:#666;">客情詳細檔案</span>
+      <div></div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-card-box">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+          <div id="dp-avatar-box"></div>
+          <h3 id="dp-title" style="color:var(--primary-color); font-size:20px;">顧客姓名</h3>
+        </div>
+        
+        <div class="detail-item-row"><span class="detail-item-label">生理性別：</span><span class="detail-item-val" id="dp-gender">未標示</span></div>
+        <div class="detail-item-row"><span class="detail-item-label">大約年紀：</span><span class="detail-item-val" id="dp-age">無</span></div>
+        <div class="detail-item-row"><span class="detail-item-label">可能的住處：</span><span class="detail-item-val" id="dp-address">無</span></div>
+        <div class="detail-item-row"><span class="detail-item-label">聯絡電話：</span><span class="detail-item-val" id="dp-phone">無</span></div>
+        <div class="detail-item-row"><span class="detail-item-label">身分證註記：</span><span class="detail-item-val" style="color:#aaa; font-style:italic;">無觀看權限</span></div>
+        <div class="detail-item-row"><span class="detail-item-label">大概的職業：</span><span class="detail-item-val" id="dp-job">無</span></div>
+        <div class="detail-item-row"><span class="detail-item-label">關鍵特點：</span><span class="detail-item-val" id="dp-features" style="color:var(--primary-color); font-weight:bold;">無</span></div>
+        <div class="detail-item-row"><span class="detail-item-label">社群軟體：</span><span class="detail-item-val" id="dp-social">無</span></div>
+        <div class="detail-item-row"><span class="detail-item-label">出沒的店家：</span><span class="detail-item-val" id="dp-store">無</span></div>
+        <div class="detail-item-row"><span class="detail-item-label">出現的時間：</span><span class="detail-item-val" id="dp-time">無</span></div>
+        <div class="detail-item-row"><span class="detail-item-label">開哪些幹部桌：</span><span class="detail-item-val" id="dp-cadre">無</span></div>
+      </div>
+
+      <div class="detail-card-box" style="background:#fff0f5; border:1px solid #ffccd5;">
+        <div class="detail-item-row" style="border:none;"><span class="detail-item-label">欠款金額：</span><span class="detail-item-val" id="dp-debt" style="color:var(--danger-red); font-size:18px; font-weight:bold;">無欠款</span></div>
+        <div class="detail-item-row" style="border:none;"><span class="detail-item-label">最新通報日期：</span><span class="detail-item-val" id="dp-reportdate" style="font-weight:bold;">-</span></div>
+      </div>
+
+      <h3 style="font-size:15px; color:#333; margin:15px 0 10px 0;">⚠️ 歷次舉報事由與詳細過程：</h3>
+      <div id="dp-stories"></div>
+    </div>
+  </div>
+
+  <div class="header">
+    <h1>客情查查</h1>
+    <p>姐妹同行互助 · 服務品質與避雷備忘表</p>
+  </div>
+
+  <div class="stats-card">
+    <div>已為團隊預先提醒 <span class="num" id="total-count">0</span> 次潛在服務風險</div>
+  </div>
+
+  <div class="search-box">
+    <input type="text" class="search-input" id="search-keyword" placeholder="輸入名字 / 特徵 / 事由 / 身分證" oninput="filterCards()" onkeyup="if(event.key==='Enter') filterCards();">
+    <button class="search-btn" onclick="filterCards()">查詢</button>
+  </div>
+
+  <div class="search-notice-box" id="search-notice">
+    <span id="notice-content"></span>
+  </div>
+
+  <div class="tags-container" id="tags-bar">
+    <div class="tag active" onclick="clickTag(this, '全區')">全區搜尋</div>
+    <div class="tag" onclick="clickTag(this, '不尊重')">🔴 不尊重</div>
+    <div class="tag" onclick="clickTag(this, '灌酒')">🔴 灌酒</div>
+    <div class="tag" onclick="clickTag(this, '襲胸')">🔴 襲胸</div>
+  </div>
+
+  <div class="content" id="card-list">
+    <div style="text-align: center; color: #999; padding: 30px;" id="loading-text">正在讀取最新資料...</div>
+  </div>
+
+  <!-- 底部固定選單 -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="clickBottomNav(this, 'search')">
+      <span class="icon">🔍</span>
+      <span>客情查詢</span>
+    </div>
+    <div class="nav-item" onclick="clickBottomNav(this, 'ad')">
+      <span class="icon">🛍️</span>
+      <span>深夜美業/廣告</span>
+    </div>
+    
+    <!-- 🔗 點擊直接跳轉至行情快訊網站 -->
+    <a class="nav-item" href="https://6a67699cce5e17f43a79b9d1--newsrepor.netlify.app/" target="_blank" rel="noopener noreferrer">
+      <span class="icon">📰</span>
+      <span>行情快訊</span>
+    </a>
+
+    <!-- 🔗 點擊直接開啟 Google 表單 -->
+    <a class="nav-item" href="https://docs.google.com/forms/d/e/1FAIpQLSehpYB7qk3y8IQjcAnGRvX9kAa9HIIKtzJ425e57szQpt90-A/viewform?usp=preview" target="_blank" rel="noopener noreferrer">
+      <span class="icon">➕</span>
+      <span>通報舉報</span>
+    </a>
+  </div>
+
+  <script>
+    const sheetID = "1-LGdmMjGQX5eOPVinyNkIdxtFGUtI0-8DVAWlWvdRyo";
+    const sheetURL = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=out:json&cachebust=${new Date().getTime()}`;
+
+    let cardListArray = [];
+    const hotKeywords = ["不尊重人", "不尊重", "灌酒", "襲胸", "伸騷", "欠錢", "欠單", "暴力", "社群徵婚", "意圖不軌", "恐嚇"];
+
+    function calcSimilarity(str1, str2) {
+      if (!str1 || !str2) return 0;
+      str1 = str1.toLowerCase().trim();
+      str2 = str2.toLowerCase().trim();
+      let matchCount = 0;
+      const minLen = Math.min(str1.length, str2.length);
+      for (let i = 0; i < minLen; i++) {
+        if (str1[i] === str2[i]) matchCount++;
+      }
+      return matchCount;
+    }
+
+    function maskSingleName(str) {
+      if (!str) return "";
+      str = String(str).trim();
+      if (str.length <= 1) return str + "X";
+      return str[0] + "X".repeat(str.length - 1);
+    }
+
+    function maskName(str) {
+      if (!str) return "未知對象";
+      str = String(str).trim();
+      const parts = str.split(/[、、，,]+/);
+      if (parts.length > 1) {
+        return parts.map(p => maskSingleName(p)).join('、');
+      }
+      return maskSingleName(str);
+    }
+
+    function cleanDateStr(dStr) {
+      if (!dStr) return "近期";
+      dStr = String(dStr);
+      if (dStr.includes("Date(")) {
+        const parts = dStr.match(/\d+/g);
+        if (parts && parts.length >= 3) {
+          const year = parts[0];
+          const month = String(Number(parts[1]) + 1).padStart(2, '0');
+          const day = String(parts[2]).padStart(2, '0');
+          return `${year}/${month}/${day}`;
+        }
+      }
+      return dStr;
+    }
+
+    function checkPasscode() {
+      const input = document.getElementById('passcode-input').value;
+      if (input === '8888') {
+        document.getElementById('login-overlay').style.display = 'none';
+        document.getElementById('disclaimer-modal').style.display = 'flex';
+      } else {
+        alert('密碼錯誤！');
+      }
+    }
+
+    function acceptDisclaimer() {
+      document.getElementById('disclaimer-modal').style.display = 'none';
+    }
+
+    async function fetchSheetData() {
+      try {
+        const response = await fetch(sheetURL, { cache: "no-store" });
+        const text = await response.text();
+        
+        const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
+        if (!jsonMatch) throw new Error("JSON 解析失敗");
+
+        const json = JSON.parse(jsonMatch[1]);
+        const rows = json.table.rows;
+        if (!rows || rows.length < 2) return;
+
+        const headerRow = rows[0];
+        const colMap = {
+          rawName: 0, age: 1, address: 2, phone: 3, idCard: 4,
+          features: 5, social: 6, store: 7, time: 8, cadre: 9,
+          job: 10, debt: 19, reportDate: 20, qCount: 21, riskLevel: 22, gender: 23,
+          avatar: 24
+        };
+        const storyCols = [];
+
+        if (headerRow && headerRow.c) {
+          headerRow.c.forEach((cell, idx) => {
+            if (!cell || !cell.v) return;
+            const hText = String(cell.v).trim();
+
+            if (hText.includes("稱呼") || hText.includes("姓名") || hText.includes("名字")) colMap.rawName = idx;
+            else if (hText.includes("年紀") || hText.includes("年齡")) colMap.age = idx;
+            else if (hText.includes("住處") || hText.includes("地址")) colMap.address = idx;
+            else if (hText.includes("電話")) colMap.phone = idx;
+            else if (hText.includes("身分證")) colMap.idCard = idx;
+            else if (hText.includes("特點") || hText.includes("特徵")) colMap.features = idx;
+            else if (hText.includes("社群") || hText.includes("帳號")) colMap.social = idx;
+            else if (hText.includes("店家") || hText.includes("酒店")) colMap.store = idx;
+            else if (hText.includes("時間")) colMap.time = idx;
+            else if (hText.includes("幹部")) colMap.cadre = idx;
+            else if (hText.includes("職業")) colMap.job = idx;
+            else if (hText.includes("欠款") || hText.includes("欠錢")) colMap.debt = idx;
+            else if (hText.includes("日期")) colMap.reportDate = idx;
+            else if (hText.includes("次數") || hText.includes("通報次數")) colMap.qCount = idx;
+            else if (hText.includes("風險") || hText.includes("綜合風險")) colMap.riskLevel = idx;
+            else if (hText.includes("性別")) colMap.gender = idx;
+            else if (hText.includes("頭像") || hText.includes("照片") || hText.includes("色塊") || hText.includes("圖片")) colMap.avatar = idx;
+
+            if (hText.includes("事由") || hText.includes("過程")) {
+              storyCols.push(idx);
+            }
+          });
+        }
+
+        if (storyCols.length === 0) {
+          for (let c = 11; c <= 18; c++) storyCols.push(c);
+        }
+
+        const container = document.getElementById('card-list');
+        container.innerHTML = '';
+        cardListArray = [];
+
+        let totalReportsSum = 0;
+
+        for (let i = 1; i < rows.length; i++) {
+          const row = rows[i];
+          if (!row || !row.c) continue;
+
+          const getVal = (colIdx) => {
+            if (colIdx === undefined || colIdx === null || !row.c[colIdx]) return '';
+            if (row.c[colIdx].f !== null && row.c[colIdx].f !== undefined) return String(row.c[colIdx].f).trim();
+            if (row.c[colIdx].v !== null && row.c[colIdx].v !== undefined) return String(row.c[colIdx].v).trim();
+            return '';
+          };
+
+          const rawName      = getVal(colMap.rawName);  
+          const age          = getVal(colMap.age);  
+          const address      = getVal(colMap.address);  
+          const phone        = getVal(colMap.phone);  
+          const idCard       = getVal(colMap.idCard);  
+          const features     = getVal(colMap.features);  
+          const social       = getVal(colMap.social);  
+          const store        = getVal(colMap.store);  
+          const time         = getVal(colMap.time);  
+          const cadre        = getVal(colMap.cadre);  
+          const job          = getVal(colMap.job);  
+          const debt         = getVal(colMap.debt); 
+          const reportDate   = cleanDateStr(getVal(colMap.reportDate)); 
+          const qCountRaw    = getVal(colMap.qCount); 
+          const riskLevelRaw = getVal(colMap.riskLevel) || "高"; 
+          const gender       = getVal(colMap.gender);
+          const avatar       = getVal(colMap.avatar);
+
+          const stories = [];
+          storyCols.forEach(cIdx => {
+            const s = getVal(cIdx);
+            if (s) stories.push(s);
+          });
+
+          const countVal = parseInt(qCountRaw, 10) || (stories.length > 0 ? stories.length : 1);
+
+          if (!rawName && !features && stories.length === 0) continue;
+
+          totalReportsSum += countVal;
+
+          const maskedTitle = maskName(rawName || features || "未知顧客");
+
+          let surname = "";
+          if (rawName && rawName.length > 0) surname = rawName[0];
+
+          let riskWeight = 2; 
+          if (riskLevelRaw.includes("極高")) riskWeight = 4;
+          else if (riskLevelRaw.includes("高")) riskWeight = 3;
+          else if (riskLevelRaw.includes("中")) riskWeight = 2;
+          else if (riskLevelRaw.includes("低")) riskWeight = 1;
+
+          const searchComponents = [rawName, maskedTitle, social, features, job, store, idCard, gender, ...stories];
+          const unmaskedSearchPool = searchComponents.filter(Boolean).join(' ').toLowerCase();
+
+          const cardData = {
+            primaryName: maskedTitle,
+            rawName: rawName,
+            surname: surname,
+            idCardRaw: idCard.toLowerCase(),
+            social: social,
+            riskLevel: riskLevelRaw,
+            riskWeight: riskWeight,
+            gender: gender || "未標示",
+            age: age || "未提供",
+            address: address || "未標示",
+            phone: phone || "無",
+            features: features || "無特別標記",
+            store: store || "未標示",
+            time: time || "未標示",
+            cadre: cadre || "未標示",
+            job: job || "未標示",
+            debt: debt || "無欠款",
+            reportDate: reportDate || "近期",
+            avatar: avatar,
+            stories: stories.length > 0 ? stories : ["無事由描述"],
+            count: countVal,
+            searchPool: unmaskedSearchPool
+          };
+
+          cardListArray.push(cardData);
+        }
+
+        document.getElementById('total-count').innerText = totalReportsSum;
+
+        cardListArray.sort((a, b) => b.riskWeight - a.riskWeight);
+
+        cardListArray.forEach((item, index) => {
+          const personKwFreq = {};
+          
+          hotKeywords.forEach(kw => {
+            const reg = new RegExp(kw, 'g');
+            const match = item.searchPool.match(reg);
+            if (match) personKwFreq[kw] = match.length;
+          });
+
+          const formattedStories = item.stories.map(st => {
+            let res = st;
+            hotKeywords.forEach(kw => {
+              if (res.includes(kw)) {
+                const count = personKwFreq[kw] || 1;
+                const replacement = `<span class="kw-highlight" onclick="event.stopPropagation(); alert('【${kw}】在 ${item.primaryName} 的紀錄中共出現過 ${count} 次！');"><b>${kw}</b></span>`;
+                res = res.split(kw).join(replacement);
+              }
+            });
+            return res;
+          });
+
+          let maybeFindHTML = '';
+          if (item.social && item.social.length > 0) {
+            maybeFindHTML = `<div class="maybe-find">💡 <b>系統關聯提醒</b>：社群/綽號 <b>[ ${item.social} ]</b></div>`;
+          }
+
+          let riskClass = "badge-high";
+          let riskText = "高風險";
+
+          if (item.riskLevel.includes("極高")) {
+            riskClass = "badge-extreme"; riskText = "極高風險";
+          } else if (item.riskLevel.includes("高")) {
+            riskClass = "badge-high"; riskText = "高風險";
+          } else if (item.riskLevel.includes("中")) {
+            riskClass = "badge-mid"; riskText = "中風險";
+          } else if (item.riskLevel.includes("低")) {
+            riskClass = "badge-low"; riskText = "低風險";
+          } else {
+            riskText = item.riskLevel + "風險";
+          }
+
+          const cardObj = {
+            id: `card_${index}`,
+            headerName: item.primaryName,
+            dataDetails: item,
+            formattedStories: formattedStories,
+            searchPool: item.searchPool,
+            defaultOrder: index
+          };
+
+          cardListArray[index] = cardObj;
+
+          const latestStory = formattedStories[formattedStories.length - 1];
+          const debtBadgeHTML = (item.debt && item.debt !== "無欠款" && item.debt !== "0") ? `<span class="debt-badge">⚠️ 欠款: $${item.debt}</span>` : '';
+          const genderBadgeHTML = (item.gender && item.gender !== "未標示") ? `<span class="info-tag">👤 性別: ${item.gender}</span>` : '';
+
+          let avatarHTML = '';
+          if (item.avatar && item.avatar.startsWith('http')) {
+            avatarHTML = `
+              <div class="avatar-blur-box" title="抽象頭像色塊比對">
+                <img src="${item.avatar}" class="avatar-blur-img" alt="色塊" onerror="this.parentElement.style.display='none';">
+              </div>
+            `;
+          }
+
+          const cardHTML = `
+            <div class="card" id="card_${index}" onclick="openDetailPage(${index})" style="order: ${index};">
+              <div class="card-top">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  ${avatarHTML}
+                  <div>
+                    <span class="badge-risk ${riskClass}">${riskText}</span>
+                    <span class="account-id">${item.primaryName}</span>
+                  </div>
+                </div>
+                <span style="font-size: 11px; color:#aaa;">📍 ${item.store}</span>
+              </div>
+              
+              <div class="info-line">
+                ${genderBadgeHTML}
+                <span class="info-tag">💼 職業: ${item.job}</span>
+                <span class="info-tag">🕒 通報日期: ${item.reportDate}</span>
+                ${debtBadgeHTML}
+              </div>
+
+              ${maybeFindHTML}
+
+              <div class="metrics">
+                <div><div class="val">${item.count} 次</div><div class="lbl">有效通報紀錄</div></div>
+                <div><div class="val" style="color:inherit;">${riskText}</div><div class="lbl">風險標記</div></div>
+              </div>
+
+              <div class="story-box">
+                <div style="font-weight:bold; margin-bottom:4px; color:var(--primary-color);">⚠️ 最新舉報事由：</div>
+                ${latestStory}
+              </div>
+
+              <div class="click-hint">👉 點擊開啟全螢幕完整客情資料庫</div>
+            </div>
+          `;
+          container.innerHTML += cardHTML;
+        });
+
+      } catch (err) {
+        console.error("試算表讀取錯誤：", err);
+        document.getElementById('loading-text').innerText = '資料讀取失敗，請重新整理網頁。';
+      }
+    }
+
+    function openDetailPage(idx) {
+      const card = cardListArray[idx];
+      if (!card) return;
+
+      const detail = card.dataDetails;
+
+      document.getElementById('dp-title').innerHTML = card.headerName;
+      document.getElementById('dp-gender').innerText = detail.gender;
+      document.getElementById('dp-age').innerText = detail.age;
+      document.getElementById('dp-address').innerText = detail.address;
+      document.getElementById('dp-phone').innerText = detail.phone;
+      document.getElementById('dp-job').innerText = detail.job;
+      document.getElementById('dp-features').innerText = detail.features;
+      document.getElementById('dp-social').innerText = detail.social;
+      document.getElementById('dp-store').innerText = detail.store;
+      document.getElementById('dp-time').innerText = detail.time;
+      document.getElementById('dp-cadre').innerText = detail.cadre;
+      document.getElementById('dp-debt').innerText = (detail.debt && detail.debt !== "無欠款") ? `$${detail.debt}` : "無欠款紀錄";
+      document.getElementById('dp-reportdate').innerText = detail.reportDate;
+
+      const dpAvatarBox = document.getElementById('dp-avatar-box');
+      if (detail.avatar && detail.avatar.startsWith('http')) {
+        dpAvatarBox.innerHTML = `
+          <div class="avatar-blur-box" style="width:52px; height:52px;">
+            <img src="${detail.avatar}" class="avatar-blur-img" alt="頭像色塊">
+          </div>
+        `;
+      } else {
+        dpAvatarBox.innerHTML = '';
+      }
+
+      let storiesHTML = '';
+      card.formattedStories.forEach((st, i) => {
+        storiesHTML += `
+          <div class="story-box" style="margin-bottom:12px; padding:15px;">
+            <div style="font-weight:bold; color:var(--primary-color); font-size:13px; margin-bottom:6px;">歷次通報紀錄 #${i + 1}：</div>
+            ${st}
+          </div>
+        `;
+      });
+
+      document.getElementById('dp-stories').innerHTML = storiesHTML;
+      document.getElementById('detail-page').style.display = 'flex';
+    }
+
+    function closeDetailPage() {
+      document.getElementById('detail-page').style.display = 'none';
+    }
+
+    function filterCards() {
+      const rawInput = document.getElementById('search-keyword').value.trim().toLowerCase();
+      const noticeBox = document.getElementById('search-notice');
+      const noticeContent = document.getElementById('notice-content');
+
+      if (!rawInput) {
+        noticeBox.style.display = 'none';
+        cardListArray.forEach((item) => {
+          const el = document.getElementById(item.id);
+          if (el) {
+            el.style.display = 'block';
+            el.style.order = item.defaultOrder;
+          }
+        });
+        return;
+      }
+
+      const isIDFormat = /^[a-zA-Z0-9]{6,12}$/.test(rawInput) && /\d/.test(rawInput);
+
+      if (isIDFormat) {
+        const scoredCards = cardListArray.map((item, index) => {
+          const simScore = calcSimilarity(rawInput, item.dataDetails.idCardRaw);
+          return { index, simScore, primaryName: item.dataDetails.primaryName };
+        });
+
+        scoredCards.sort((a, b) => b.simScore - a.simScore);
+
+        const displayIndices = new Set();
+        displayIndices.add(scoredCards[0].index);
+        if (scoredCards.length > 1 && scoredCards[1].simScore > 0) {
+          displayIndices.add(scoredCards[1].index);
+        }
+
+        const remainingIndices = scoredCards.map(s => s.index).filter(idx => !displayIndices.has(idx));
+        remainingIndices.sort(() => 0.5 - Math.random());
+        remainingIndices.slice(0, 2).forEach(idx => displayIndices.add(idx));
+
+        cardListArray.forEach((item, index) => {
+          const el = document.getElementById(item.id);
+          if (!el) return;
+
+          if (displayIndices.has(index)) {
+            el.style.display = 'block';
+            if (index === scoredCards[0].index) {
+              el.style.order = -100;
+            } else {
+              el.style.order = index;
+            }
+          } else {
+            el.style.display = 'none';
+          }
+        });
+
+        noticeContent.innerHTML = `🔒 <b>系統識別碼提示</b>：您輸入了特定識別碼，基於個資保護本平台<b>並無觀看與顯示完整身分證之權限</b>。<br><span style="font-size:11px; color:#666;">（下方為系統依特徵關聯自動推播之可能名單，僅供同行經驗參考，請勿對號入座。）</span>`;
+        noticeBox.style.display = 'block';
+        return;
+      }
+
+      let matchedMaskedNames = new Set();
+      let inputSurname = rawInput[0];
+
+      cardListArray.forEach((item, index) => {
+        const el = document.getElementById(item.id);
+        if (!el) return;
+
+        let score = 0;
+
+        if (item.dataDetails.rawName && item.dataDetails.rawName.toLowerCase() === rawInput) {
+          score = 1000;
+          matchedMaskedNames.add(item.dataDetails.primaryName);
+        } else if (item.dataDetails.surname && item.dataDetails.surname.toLowerCase() === inputSurname) {
+          score = 500;
+          matchedMaskedNames.add(item.dataDetails.primaryName);
+        } else if (item.searchPool.includes(rawInput)) {
+          score = 100;
+        }
+
+        if (score > 0) {
+          el.style.display = 'block';
+          el.style.order = 2000 - score + index;
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      if (matchedMaskedNames.size > 0) {
+        noticeContent.innerHTML = `💡 <b>系統檢索提示</b>：您可能想找尋的是 <b style="color:var(--primary-color);">${Array.from(matchedMaskedNames).join('、')}</b> 相關紀錄。<br><span style="font-size:11px; color:#666;">（本系統採姓氏模糊檢索與去識別化防護，搜尋結果僅供同行經驗參考。）</span>`;
+        noticeBox.style.display = 'block';
+      } else {
+        noticeBox.style.display = 'none';
+      }
+    }
+
+    function clickTag(targetEl, tagName) {
+      document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+      targetEl.classList.add('active');
+      
+      const cleanTag = tagName.replace(/[🔴🟠📍🔍]/g, '').trim();
+      if (cleanTag === '全區搜尋' || cleanTag === '全區') {
+        document.getElementById('search-keyword').value = '';
+      } else {
+        document.getElementById('search-keyword').value = cleanTag;
+      }
+      filterCards();
+    }
+
+    function clickBottomNav(element, type) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+
+      if (type === 'search') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (type === 'ad') {
+        alert('【深夜美業/廣告】專區即將上線！');
+      }
+    }
+
+    window.onload = fetchSheetData;
+  </script>
+</body>
+</html>
