@@ -21,7 +21,14 @@
       --low-bg: #e6f4ea;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      /* 可愛耐看且跨平台必能顯示的圓潤字型設定 */
+      font-family: "Chalkboard SE", "Comic Sans MS", "Arial Round MT Bold", "微軟正黑體", -apple-system, BlinkMacSystemFont, sans-serif; 
+    }
+    
     body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 75px; }
 
     /* 🔒 驗證視窗 */
@@ -66,37 +73,49 @@
     .disclaimer-box p { font-size: 12px; color: #555; line-height: 1.6; margin-bottom: 10px; }
     .disclaimer-btn { width: 100%; padding: 12px; background: var(--primary-color); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 10px; }
 
-    /* 📱 通報選擇全螢幕頁面 */
-    #report-page {
+    /* 通用全螢幕子頁面樣式 */
+    .sub-page {
       position: fixed; top:0; left:0; width:100%; height:100%; background: var(--bg-color);
       display: none; flex-direction: column; z-index: 800; overflow-y: auto; padding-bottom: 80px;
     }
-    .report-page-header {
+    .page-header {
       padding: 20px; text-align: center; background: white; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.03); margin-bottom: 15px;
     }
-    .report-page-header h2 { font-size: 20px; color: var(--primary-color); }
-    .report-page-header p { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
+    .page-header h2 { font-size: 20px; color: var(--primary-color); }
+    .page-header p { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
+    .container { padding: 0 15px; max-width: 600px; margin: 0 auto; width: 100%; }
 
-    .report-container { padding: 0 15px; max-width: 500px; margin: 0 auto; }
-    
-    .report-notice-card {
-      background: #fff0f3; border: 1px dashed var(--primary-color); border-radius: 16px;
-      padding: 15px; margin-bottom: 20px; font-size: 13px; color: #333; line-height: 1.6;
+    /* 🛍️ 深夜美業 / Continue 簡約風格 */
+    .coming-soon-card {
+      background: white; border-radius: 20px; padding: 35px 20px; text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04); margin-top: 10px; border: 1px solid #ffe0e6;
     }
+    .coming-soon-badge {
+      display: inline-block; background: #fff0f5; color: var(--primary-color);
+      font-size: 13px; font-weight: bold; padding: 6px 16px; border-radius: 20px;
+      border: 1px dashed var(--primary-color); margin-bottom: 15px;
+    }
+    .preview-list {
+      display: flex; justify-content: space-around; margin: 25px 0 15px 0; gap: 10px;
+    }
+    .preview-item {
+      background: #fafafa; border-radius: 14px; padding: 12px 8px; flex: 1;
+      font-size: 12px; color: var(--text-main); border: 1px solid #f0f0f0;
+    }
+    .preview-item .icon { font-size: 22px; margin-bottom: 6px; display: block; }
 
-    .report-choice-card {
-      background: white; border-radius: 18px; padding: 20px; margin-bottom: 18px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; display: flex; flex-direction: column; gap: 8px;
-    }
-    .report-choice-card .title { font-size: 17px; font-weight: bold; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
-    .report-choice-card .desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.5; }
+    /* 📰 行情快訊頁面專屬樣式 */
+    .card-top-alert { background: linear-gradient(135deg, #fff0f3, #ffe6eb); border: 1px solid #ffccd5; border-radius: 16px; padding: 16px; margin-bottom: 15px; }
+    .price-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed #f0f0f0; font-size: 13.5px; }
+    .price-item:last-child { border-bottom: none; }
+    .price-tag { font-weight: bold; color: var(--primary-color); background: #fff0f5; padding: 4px 10px; border-radius: 8px; border: 1px dashed var(--primary-color); font-size: 12px; }
+    .pending-box { text-align: center; padding: 25px 15px; background: #fafafa; border: 2px dashed #e0e0e0; border-radius: 12px; color: #888; font-size: 13px; line-height: 1.6; }
 
-    .choice-btn {
-      display: block; width: 100%; padding: 14px; margin-top: 10px; border-radius: 12px;
-      text-decoration: none; text-align: center; font-weight: bold; font-size: 15px; transition: transform 0.1s;
-    }
-    .choice-btn:active { transform: scale(0.98); }
+    /* ➕ 通報舉報頁面專屬樣式 */
+    .report-notice-card { background: #fff0f3; border: 1px dashed var(--primary-color); border-radius: 16px; padding: 15px; margin-bottom: 20px; font-size: 13px; color: #333; line-height: 1.6; }
+    .report-choice-card { background: white; border-radius: 18px; padding: 20px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; display: flex; flex-direction: column; gap: 8px; }
+    .choice-btn { display: block; width: 100%; padding: 14px; margin-top: 10px; border-radius: 12px; text-decoration: none; text-align: center; font-weight: bold; font-size: 15px; }
     .btn-full { background: #fff0f3; color: var(--primary-color); border: 1.5px solid var(--primary-color); }
     .btn-fast { background: var(--primary-color); color: white; box-shadow: 0 4px 10px rgba(255, 107, 129, 0.25); }
 
@@ -105,49 +124,25 @@
     .header h1 { font-size: 22px; color: var(--primary-color); }
     .header p { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
 
-    .stats-card {
-      background: linear-gradient(135deg, #fff0f3, #ffe6eb);
-      margin: 15px; padding: 15px; border-radius: 15px; text-align: center; border: 1px solid #ffccd5;
-    }
+    .stats-card { background: linear-gradient(135deg, #fff0f3, #ffe6eb); margin: 15px; padding: 15px; border-radius: 15px; text-align: center; border: 1px solid #ffccd5; }
     .stats-card .num { font-size: 24px; font-weight: bold; color: var(--primary-color); }
 
     .search-box { margin: 0 15px; position: relative; }
-    .search-input {
-      width: 100%; padding: 14px 20px; border-radius: 25px; border: 2px solid var(--primary-color);
-      outline: none; font-size: 14px; box-shadow: 0 4px 10px rgba(255, 107, 129, 0.1);
-    }
-    .search-btn {
-      position: absolute; right: 5px; top: 5px; background: var(--primary-color);
-      color: white; border: none; padding: 9px 18px; border-radius: 20px; font-weight: bold; cursor: pointer;
-    }
+    .search-input { width: 100%; padding: 14px 20px; border-radius: 25px; border: 2px solid var(--primary-color); outline: none; font-size: 14px; box-shadow: 0 4px 10px rgba(255, 107, 129, 0.1); }
+    .search-btn { position: absolute; right: 5px; top: 5px; background: var(--primary-color); color: white; border: none; padding: 9px 18px; border-radius: 20px; font-weight: bold; cursor: pointer; }
 
-    .search-notice-box {
-      margin: 10px 15px 0 15px; padding: 10px 14px; background: #fff0f3;
-      border: 1px dashed var(--primary-color); border-radius: 12px; font-size: 12px;
-      color: #333; line-height: 1.5; display: none;
-    }
+    .search-notice-box { margin: 10px 15px 0 15px; padding: 10px 14px; background: #fff0f3; border: 1px dashed var(--primary-color); border-radius: 12px; font-size: 12px; color: #333; line-height: 1.5; display: none; }
 
     .tags-container { padding: 10px 15px; display: flex; gap: 8px; overflow-x: auto; white-space: nowrap; }
     .tag { background: white; padding: 6px 14px; border-radius: 15px; font-size: 12px; color: var(--text-sub); border: 1px solid #eee; cursor: pointer; }
     .tag.active { background: var(--primary-color); color: white; border-color: var(--primary-color); }
 
     .content { padding: 15px; display: flex; flex-direction: column; }
-    .card {
-      background: var(--card-bg); border-radius: 16px; padding: 16px; margin-bottom: 15px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; cursor: pointer;
-    }
+    .card { background: var(--card-bg); border-radius: 16px; padding: 16px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; cursor: pointer; }
     .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     
-    .avatar-blur-box {
-      width: 42px; height: 42px; border-radius: 50%; overflow: hidden;
-      border: 2px solid var(--primary-color); background: #f0f0f0; flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-    .avatar-blur-img {
-      width: 100%; height: 100%; object-fit: cover;
-      filter: blur(6px) contrast(130%);
-      transform: scale(1.3);
-    }
+    .avatar-blur-box { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; border: 2px solid var(--primary-color); background: #f0f0f0; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .avatar-blur-img { width: 100%; height: 100%; object-fit: cover; filter: blur(6px) contrast(130%); transform: scale(1.3); }
 
     .badge-risk { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
     .badge-extreme { background: var(--extreme-bg); color: var(--extreme-red); border: 1px solid var(--extreme-red); }
@@ -162,9 +157,7 @@
 
     .debt-badge { background: #ff4757; color: white; padding: 2px 8px; border-radius: 6px; font-weight: bold; font-size: 12px; }
 
-    .maybe-find {
-      background: #fff0f5; color: var(--primary-color); font-size: 11px; padding: 6px 10px; border-radius: 8px; margin: 6px 0 10px 0; border: 1px dashed var(--primary-color);
-    }
+    .maybe-find { background: #fff0f5; color: var(--primary-color); font-size: 11px; padding: 6px 10px; border-radius: 8px; margin: 6px 0 10px 0; border: 1px dashed var(--primary-color); }
 
     .metrics { display: flex; justify-content: space-around; background: #fafafa; padding: 10px; border-radius: 10px; margin: 10px 0; text-align: center; }
     .metrics .val { font-weight: bold; color: var(--primary-color); }
@@ -172,20 +165,13 @@
 
     .story-box { background: #fff5f7; padding: 12px; border-radius: 10px; border-left: 3px solid var(--primary-color); font-size: 13px; line-height: 1.6; color: #333; margin-bottom: 6px; }
     
-    .kw-highlight {
-      background-color: #ffeaa7; color: #d63031; font-weight: bold; padding: 2px 6px; border-radius: 4px; cursor: pointer; display: inline-block; margin: 2px; border: 1px solid #fdcb6e;
-    }
+    .kw-highlight { background-color: #ffeaa7; color: #d63031; font-weight: bold; padding: 2px 6px; border-radius: 4px; cursor: pointer; display: inline-block; margin: 2px; border: 1px solid #fdcb6e; }
 
     .click-hint { text-align: right; font-size: 11px; color: var(--primary-color); margin-top: 8px; font-weight: bold; }
 
     /* 詳細卡片頁面 */
-    #detail-page {
-      position: fixed; top:0; left:0; width:100%; height:100%; background: #f8f9fa;
-      display: none; flex-direction: column; z-index: 10000; overflow-y: auto;
-    }
-    .detail-header {
-      padding: 15px 20px; background: white; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10;
-    }
+    #detail-page { position: fixed; top:0; left:0; width:100%; height:100%; background: #f8f9fa; display: none; flex-direction: column; z-index: 10000; overflow-y: auto; }
+    .detail-header { padding: 15px 20px; background: white; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
     .back-btn { font-size: 15px; color: var(--primary-color); font-weight: bold; cursor: pointer; border: none; background: none; }
     .detail-body { padding: 20px; flex: 1; }
 
@@ -241,32 +227,104 @@
     </div>
   </div>
 
-  <!-- 📱 內建通報舉報選擇頁面 -->
-  <div id="report-page">
-    <div class="report-page-header">
+  <!-- 🛍️ 內建：「深夜美業/廣告」 (To Be Continued 預告風) -->
+  <div id="beauty-page" class="sub-page">
+    <div class="page-header">
+      <h2>🛍️ 深夜美業 & 廣告特輯</h2>
+      <p>To Be Continued ...</p>
+    </div>
+    <div class="container">
+      <div class="coming-soon-card">
+        <span class="coming-soon-badge">✨ 專區籌備中 Coming Soon</span>
+        <h3 style="font-size:18px; color:var(--text-main); margin-bottom:8px;">未來的專屬同業交流空間</h3>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.6;">
+          我們正在規劃專屬於姐妹們的極致精準版位！<br>敬請期待未來的精彩內容 💕
+        </p>
+
+        <div class="preview-list">
+          <div class="preview-item">
+            <span class="icon">💅</span>
+            <b>美業折扣</b>
+          </div>
+          <div class="preview-item">
+            <span class="icon">🤝</span>
+            <b>優質團隊</b>
+          </div>
+          <div class="preview-item">
+            <span class="icon">👑</span>
+            <b>專屬曝光</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📰 內建：「行情快訊」頁面 -->
+  <div id="market-page" class="sub-page">
+    <div class="page-header">
+      <h2>📰 行情與市場快訊</h2>
+      <p>市場資訊快報 · 站長溫馨宣導</p>
+    </div>
+    <div class="container">
+      <div class="card-top-alert">
+        <div style="font-size: 15px; font-weight: bold; color: var(--primary-color); margin-bottom: 6px;">🚨 【置頂健康提醒】新型新冠與流感大流行中！</div>
+        <div style="font-size: 11px; color: var(--text-sub); margin-bottom: 10px;">📅 最新更新日期：2026 年 7 月 27 日</div>
+        <div style="font-size: 13px; line-height: 1.6; color: #333;">
+          提醒各位公關姐妹們！最近新型新冠肺炎與流感病毒非常嚴重。我們接觸的人流多、環境較密閉，<strong>非常容易被傳染感冒</strong>。<br><br>
+          建議大家趁現在<strong>公費疫苗還可以施打時，趕快抽空去接種保護自己</strong>！照顧好自己的健康才能安心賺大錢喔！❤️
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size: 16px; font-weight: bold; color: var(--text-main); border-bottom: 2px solid #fff0f3; padding-bottom: 8px; margin-bottom: 12px;">📊 台北地區店家薪水平均行情</div>
+        <div class="price-item">
+          <span>📍 東區禮服店（框店/節數）</span>
+          <span class="price-tag">10 min / $240 - $280</span>
+        </div>
+        <div class="price-item">
+          <span>📍 林森禮服店（框店/節數）</span>
+          <span class="price-tag">10 min / $260 - $300</span>
+        </div>
+        <div style="background: #fff0f5; border-left: 3px solid var(--primary-color); padding: 12px; border-radius: 8px; font-size: 12px; color: #333; margin-top: 12px; line-height: 1.6;">
+          💡 <strong>站長觀念小科普：</strong><br>
+          ❗️ 有時候實領發現退的比較少，<strong>真的不一定是經紀人在偷扣</strong>！而是每一家店家給的「節退/拆帳比例」本來就有所不同喔！
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size: 16px; font-weight: bold; color: var(--text-main); border-bottom: 2px solid #fff0f3; padding-bottom: 8px; margin-bottom: 12px;">✨ 傳播 / 飯局 薪水行情</div>
+        <div class="pending-box">
+          <span style="font-size: 24px; display: block; margin-bottom: 6px;">🚧</span>
+          <b>資料整理中...</b><br>
+          詳細傳播與飯局行情資料尚未打好，預計近期更新，敬請期待！
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ➕ 內建：「通報舉報選擇」頁面 -->
+  <div id="report-page" class="sub-page">
+    <div class="page-header">
       <h2>➕ 通報舉報中心</h2>
       <p>姐妹同行互助 · 提供避雷資訊</p>
     </div>
-
-    <div class="report-container">
+    <div class="container">
       <div class="report-notice-card">
         💡 <b>溫馨提醒：</b><br>
         請選擇適合您當前時間與狀況的表單進行填寫，您的每一次通報都能幫助更多姐妹避雷！所有的資料皆會進行<b>去識別化保護</b>，請放心填寫。❤️
       </div>
 
-      <!-- 選項 1：完整版表單 -->
       <div class="report-choice-card">
-        <div class="title">📝 完整詳細通報表單</div>
-        <div class="desc">包含姓名、特徵、欠款金額、出沒店家、詳細舉報事由等完整欄位，適合時間充裕時詳細紀錄。</div>
+        <div style="font-size: 17px; font-weight: bold; color: var(--text-main);">📝 完整詳細通報表單</div>
+        <div style="font-size: 12.5px; color: var(--text-sub); line-height: 1.5;">包含姓名、特徵、欠款金額、出沒店家、詳細舉報事由等完整欄位，適合時間充裕時詳細紀錄。</div>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSehpYB7qk3y8IQjcAnGRvX9kAa9HIIKtzJ425e57szQpt90-A/viewform?usp=preview" target="_blank" rel="noopener noreferrer" class="choice-btn btn-full">
           👉 開啟「完整詳細表單」
         </a>
       </div>
 
-      <!-- 選項 2：快速版表單 -->
       <div class="report-choice-card">
-        <div class="title">⚡ 懶人快速通報表單</div>
-        <div class="desc">精簡欄位、快速填寫！適合在現場或時間緊迫時，用最短的時間快速留下重點避雷資訊。</div>
+        <div style="font-size: 17px; font-weight: bold; color: var(--text-main);">⚡ 懶人快速通報表單</div>
+        <div style="font-size: 12.5px; color: var(--text-sub); line-height: 1.5;">精簡欄位、快速填寫！適合在現場或時間緊迫時，用最短的時間快速留下重點避雷資訊。</div>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSdAs59M9PFc1FTCQLzDZNJOlg0W5y-6Bw1hpt5xpL-f_Kv0LA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="choice-btn btn-fast">
           ⚡ 開啟「懶人快速表單」
         </a>
@@ -351,12 +409,10 @@
       <span class="icon">🛍️</span>
       <span>深夜美業/廣告</span>
     </div>
-    
-    <a class="nav-item" href="https://6a67699cce5e17f43a79b9d1–newsrepor.netlify.app/" target="_blank" rel="noopener noreferrer">
+    <div class="nav-item" id="nav-market" onclick="switchMainTab('market')">
       <span class="icon">📰</span>
       <span>行情快訊</span>
-    </a>
-
+    </div>
     <div class="nav-item" id="nav-report" onclick="switchMainTab('report')">
       <span class="icon">➕</span>
       <span>通報舉報</span>
@@ -365,7 +421,6 @@
 
   <script>
     const sheetID = "1-LGdmMjGQX5eOPVinyNkIdxtFGUtI0-8DVAWlWvdRyo";
-    // 預設讀取的工作表名稱
     let currentSheetName = "工作表1";
 
     let cardListArray = [];
@@ -415,7 +470,6 @@
       return dStr;
     }
 
-    // 🔑 密碼驗證邏輯：判斷 5921 或 1201 切換不同分頁
     function checkPasscode() {
       const input = document.getElementById('passcode-input').value.trim();
       if (input === '5921') {
@@ -438,29 +492,40 @@
     }
 
     function switchMainTab(type) {
-      const searchNav = document.getElementById('nav-search');
-      const reportNav = document.getElementById('nav-report');
-      const adNav = document.getElementById('nav-ad');
-      const reportPage = document.getElementById('report-page');
+      const navSearch = document.getElementById('nav-search');
+      const navAd = document.getElementById('nav-ad');
+      const navMarket = document.getElementById('nav-market');
+      const navReport = document.getElementById('nav-report');
+
+      const pageBeauty = document.getElementById('beauty-page');
+      const pageMarket = document.getElementById('market-page');
+      const pageReport = document.getElementById('report-page');
+
+      pageBeauty.style.display = 'none';
+      pageMarket.style.display = 'none';
+      pageReport.style.display = 'none';
+
+      navSearch.classList.remove('active');
+      navAd.classList.remove('active');
+      navMarket.classList.remove('active');
+      navReport.classList.remove('active');
 
       if (type === 'search') {
-        reportPage.style.display = 'none';
-        searchNav.classList.add('active');
-        reportNav.classList.remove('active');
-        if(adNav) adNav.classList.remove('active');
+        navSearch.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (type === 'report') {
-        reportPage.style.display = 'flex';
-        reportNav.classList.add('active');
-        searchNav.classList.remove('active');
-        if(adNav) adNav.classList.remove('active');
       } else if (type === 'ad') {
-        alert('【深夜美業/廣告】專區即將上線！');
+        pageBeauty.style.display = 'flex';
+        navAd.classList.add('active');
+      } else if (type === 'market') {
+        pageMarket.style.display = 'flex';
+        navMarket.classList.add('active');
+      } else if (type === 'report') {
+        pageReport.style.display = 'flex';
+        navReport.classList.add('active');
       }
     }
 
     async function fetchSheetData() {
-      // 在 URL 加入 encodeURIComponent(currentSheetName) 以動態取得對應工作表
       const sheetURL = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(currentSheetName)}&cachebust=${new Date().getTime()}`;
 
       try {
